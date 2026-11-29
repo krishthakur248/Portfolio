@@ -1,16 +1,11 @@
 {
-  "updatedAt": "2026-11-28T10:45:12.212Z",
+  "updatedAt": "2026-11-29T10:50:35.954Z",
   "github": {
     "total": 266,
     "activeDays": 95,
     "maxStreak": 5,
-    "currentStreak": 1,
+    "currentStreak": 0,
     "days": [
-      {
-        "date": "2025-11-29",
-        "count": 0,
-        "level": 0
-      },
       {
         "date": "2025-11-30",
         "count": 0,
@@ -1830,21 +1825,21 @@
         "date": "2026-11-28",
         "count": 0,
         "level": 0
+      },
+      {
+        "date": "2026-11-29",
+        "count": 0,
+        "level": 0
       }
     ]
   },
   "leetcode": {
-    "total": 790,
-    "activeDays": 207,
+    "total": 788,
+    "activeDays": 206,
     "maxStreak": 19,
     "currentStreak": 1,
     "totalSolved": 605,
     "days": [
-      {
-        "date": "2025-11-29",
-        "count": 3,
-        "level": 2
-      },
       {
         "date": "2025-11-30",
         "count": 4,
@@ -2872,7 +2867,7 @@
       },
       {
         "date": "2026-11-28",
-        "count": 3,
+        "count": 4,
         "level": 2
       }
     ]
