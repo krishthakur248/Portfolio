@@ -115,7 +115,7 @@
         "MERN-based ride-sharing platform with JWT authentication and live ride tracking.",
         "Route-aware matching and real-time ride updates via OSRM, H3, and Socket.IO."
       ],
-      "github": "https://github.com/krishthakur248",
+      "github": "https://github.com/krishthakur248/QuickPull",
       "live": "https://krishthakur248.github.io/QuickPull/"
     },
     {
@@ -130,7 +130,7 @@
         "Full-stack skill exchange platform with authentication and skill matching.",
         "Integrated Jitsi Meet API for mentoring sessions. Deployed on GitHub Pages and Render."
       ],
-      "github": "https://github.com/krishthakur248",
+      "github": "https://github.com/krishthakur248/SkillXchange_React",
       "live": "https://krishthakur248.github.io/SkillXChange_Landing_Page/"
     },
     {
@@ -145,7 +145,7 @@
         "Offline-first Android app that relays survivor distress packets phone-to-phone via a gossip mesh.",
         "Survivor/Rescuer roles, background broadcasting, and a rescuer dashboard with an offline map."
       ],
-      "github": "https://github.com/krishthakur248",
+      "github": "https://github.com/krishthakur248/MeshGuard",
       "live": null
     }
   ],

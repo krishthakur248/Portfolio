@@ -307,6 +307,38 @@ async function browserFetchLeetCode() {
 
 // ─── Public API ───────────────────────────────────────────────────────────────
 
+/**
+ * Lightweight live fetch of ONLY the total solved count (1 request, no calendar).
+ * Used by leetcodeService, which caches the result in localStorage for 24h so
+ * the APIs are hit at most once per day per visitor.
+ * Returns a positive number, or throws if every source fails.
+ */
+export async function fetchLiveLeetCodeSolved() {
+  // 1) faisal API — single request, includes totalSolved
+  try {
+    const res = await fetch(
+      `https://leetcode-api-faisalshohag.vercel.app/${LEETCODE_USER}`,
+      { signal: AbortSignal.timeout(12000) }
+    );
+    if (res.ok) {
+      const d = await res.json();
+      const n = Number(d?.totalSolved);
+      if (Number.isFinite(n) && n > 0) return n;
+    }
+  } catch { /* fall through to alfa */ }
+
+  // 2) alfa API — /solved endpoint only
+  const res = await fetch(
+    `https://alfa-leetcode-api.onrender.com/${LEETCODE_USER}/solved`,
+    { signal: AbortSignal.timeout(12000) }
+  );
+  if (!res.ok) throw new Error(`alfa-api solved HTTP ${res.status}`);
+  const sd = await res.json();
+  const n = Number(sd?.solvedProblem ?? sd?.totalSolved);
+  if (!Number.isFinite(n) || n <= 0) throw new Error('alfa-api: no solved count');
+  return n;
+}
+
 export async function getActivity() {
   if (_cache) return _cache;
   if (_promise) return _promise;
