@@ -66,6 +66,14 @@
       "label": "Full-stack / Android",
       "sub": "Chitkara · CGPA 9.94",
       "appTarget": "contact"
+    },
+    "profile": {
+      "title": "Software Engineer / Full-Stack Developer",
+      "location": "India",
+      "tagline": "Building modern web & android experiences.",
+      "aboutLabel": "About Me",
+      "appTarget": "about",
+      "socialIcons": ["Github", "Linkedin", "Mail"]
     }
   },
 

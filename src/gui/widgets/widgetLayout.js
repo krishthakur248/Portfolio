@@ -2,7 +2,7 @@
  * widgetLayout.js — layout v5
  * Margin = 16px, gap = 16px everywhere.
  * Left stack: heatmaps stacked, then DSA+Status side-by-side flush with heatmap right edge.
- * Center zone: Spotlight + Calendar.
+ * Center zone: Spotlight + Profile card.
  * Right zone: icons (untouched by widgets).
  */
 
@@ -35,7 +35,7 @@ export function computeWidgetDimensions(vw = 1440) {
     leetcodeActivity: { width: heatW,  height: heatH  },
     dsaFocus:         { width: smallW, height: smallH },
     status:           { width: smallW, height: smallH },
-    calendar:         { width: 170,    height: 170    },
+    profile:          { width: 320,    height: 160    },
     spotlight:        { width: 540,    height: 50     },
   };
 }
@@ -61,7 +61,8 @@ export function computeDefaultWidgetPositions(vw = 1440, vh = 900) {
     dsaFocus:         { x: 32,   y: 275 },
     status:           { x: 264,  y: 275 },
     spotlight:        { x: 528,  y: 288 },
-    calendar:         { x: 1216, y: 64  },
+    // Same top-right spot the calendar used to occupy: right edge stays at x=1386, top at y=64.
+    profile:          { x: 1072, y: 64  },
   };
 
   // Clamp each position so nothing exceeds the visible area

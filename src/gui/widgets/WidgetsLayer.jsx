@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import DraggableWidget from './DraggableWidget.jsx';
-import CalendarWidget from './CalendarWidget.jsx';
+import ProfileWidget from './ProfileWidget.jsx';
 import ActivityHeatmap from './ActivityHeatmap.jsx';
 import DsaFocusWidget from './DsaFocusWidget.jsx';
 import StatusWidget from './StatusWidget.jsx';
@@ -17,7 +17,7 @@ import styles from '../../styles/gui/Widgets.module.css';
 const STORAGE_KEY     = 'gui_widgets_positions_v8';
 const OLD_KEYS        = ['gui_widgets_positions_v7', 'gui_widgets_positions_v6', 'gui_widgets_positions_v5', 'gui_widgets_positions_v4', 'gui_widgets_positions_v3'];
 
-const KNOWN_IDS = ['calendar', 'dsaFocus', 'status', 'githubActivity', 'leetcodeActivity', 'spotlight'];
+const KNOWN_IDS = ['profile', 'dsaFocus', 'status', 'githubActivity', 'leetcodeActivity', 'spotlight'];
 const MARGIN = 16;
 
 /** Safe per-viewport dim lookup */
@@ -37,7 +37,8 @@ export default function WidgetsLayer({ switchMode }) {
         if (parsed && typeof parsed === 'object') {
           const validated = { ...defaults };
           KNOWN_IDS.forEach((key) => {
-            const item = parsed[key];
+            // The profile widget replaced the calendar: inherit its saved position
+            const item = parsed[key] ?? (key === 'profile' ? parsed.calendar : undefined);
             if (
               item &&
               typeof item.x === 'number' &&
@@ -63,7 +64,7 @@ export default function WidgetsLayer({ switchMode }) {
   }, []);
 
   const [zIndices, setZIndices] = useState({
-    calendar: 20, dsaFocus: 20, status: 20,
+    profile: 20, dsaFocus: 20, status: 20,
     githubActivity: 20, leetcodeActivity: 20, spotlight: 25,
   });
   const [highestZ, setHighestZ] = useState(25);
@@ -207,17 +208,17 @@ export default function WidgetsLayer({ switchMode }) {
         <StatusWidget width={dim('status', vw).width} />
       </DraggableWidget>
 
-      {/* ── Calendar ── */}
+      {/* ── Profile ── */}
       <DraggableWidget
-        id="calendar"
-        pos={pos('calendar')}
+        id="profile"
+        pos={pos('profile')}
         onPosChange={handlePosChange}
         onDragStart={bringToFront}
-        zIndex={zIndices.calendar}
-        width={dim('calendar', vw).width}
-        height={dim('calendar', vw).height}
+        zIndex={zIndices.profile}
+        width={dim('profile', vw).width}
+        height={dim('profile', vw).height}
       >
-        <CalendarWidget />
+        <ProfileWidget />
       </DraggableWidget>
 
       {/* ── Spotlight Search Bar ── */}
