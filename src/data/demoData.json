@@ -114,6 +114,7 @@
     {
       "_id": "proj_001",
       "slug": "quick-pull",
+      "logo": "/img/projects/quickpull.png",
       "name": "Quick Pull",
       "subtitle": "Real-Time Peer-to-Peer Ride-Sharing System",
       "team": "Team of 4",
@@ -129,6 +130,7 @@
     {
       "_id": "proj_002",
       "slug": "skillxchange",
+      "logo": "/img/projects/skillxchange.png",
       "name": "SkillXchange",
       "subtitle": "Mutual Mentoring Learning Platform",
       "team": "Team of 4",
@@ -144,6 +146,7 @@
     {
       "_id": "proj_003",
       "slug": "meshguard",
+      "logo": "/img/projects/meshguard.png",
       "name": "MeshGuard",
       "subtitle": "Offline Disaster Rescue & Survivor Tracking App",
       "team": "Solo",

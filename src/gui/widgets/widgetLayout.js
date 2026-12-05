@@ -35,7 +35,8 @@ export function computeWidgetDimensions(vw = 1440) {
     leetcodeActivity: { width: heatW,  height: heatH  },
     dsaFocus:         { width: smallW, height: smallH },
     status:           { width: smallW, height: smallH },
-    profile:          { width: 320,    height: 160    },
+    profile:          { width: 380,    height: 160    },
+    projects:         { width: 380,    height: 210    },
     spotlight:        { width: 540,    height: 50     },
   };
 }
@@ -61,8 +62,10 @@ export function computeDefaultWidgetPositions(vw = 1440, vh = 900) {
     dsaFocus:         { x: 32,   y: 275 },
     status:           { x: 264,  y: 275 },
     spotlight:        { x: 528,  y: 288 },
-    // Same top-right spot the calendar used to occupy: right edge stays at x=1386, top at y=64.
-    profile:          { x: 1072, y: 64  },
+    // Top-right spot the calendar used to occupy. Same width and x as the projects card below,
+    // so the two stack with matching left and right edges.
+    profile:          { x: 1016, y: 64  },
+    projects:         { x: 1016, y: 420 },
   };
 
   // Clamp each position so nothing exceeds the visible area

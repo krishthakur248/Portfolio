@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import DraggableWidget from './DraggableWidget.jsx';
 import ProfileWidget from './ProfileWidget.jsx';
+import ProjectsWidget from './ProjectsWidget.jsx';
 import ActivityHeatmap from './ActivityHeatmap.jsx';
 import DsaFocusWidget from './DsaFocusWidget.jsx';
 import StatusWidget from './StatusWidget.jsx';
@@ -17,7 +18,7 @@ import styles from '../../styles/gui/Widgets.module.css';
 const STORAGE_KEY     = 'gui_widgets_positions_v8';
 const OLD_KEYS        = ['gui_widgets_positions_v7', 'gui_widgets_positions_v6', 'gui_widgets_positions_v5', 'gui_widgets_positions_v4', 'gui_widgets_positions_v3'];
 
-const KNOWN_IDS = ['profile', 'dsaFocus', 'status', 'githubActivity', 'leetcodeActivity', 'spotlight'];
+const KNOWN_IDS = ['profile', 'projects', 'dsaFocus', 'status', 'githubActivity', 'leetcodeActivity', 'spotlight'];
 const MARGIN = 16;
 
 /** Safe per-viewport dim lookup */
@@ -64,7 +65,7 @@ export default function WidgetsLayer({ switchMode }) {
   }, []);
 
   const [zIndices, setZIndices] = useState({
-    profile: 20, dsaFocus: 20, status: 20,
+    profile: 20, projects: 20, dsaFocus: 20, status: 20,
     githubActivity: 20, leetcodeActivity: 20, spotlight: 25,
   });
   const [highestZ, setHighestZ] = useState(25);
@@ -219,6 +220,19 @@ export default function WidgetsLayer({ switchMode }) {
         height={dim('profile', vw).height}
       >
         <ProfileWidget />
+      </DraggableWidget>
+
+      {/* ── Featured Projects ── */}
+      <DraggableWidget
+        id="projects"
+        pos={pos('projects')}
+        onPosChange={handlePosChange}
+        onDragStart={bringToFront}
+        zIndex={zIndices.projects}
+        width={dim('projects', vw).width}
+        height={dim('projects', vw).height}
+      >
+        <ProjectsWidget />
       </DraggableWidget>
 
       {/* ── Spotlight Search Bar ── */}
