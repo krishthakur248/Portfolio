@@ -3,7 +3,7 @@ import { getActivity, getInitialActivity, refreshActivity } from '../../services
 import styles from '../../styles/gui/ActivityHeatmap.module.css';
 
 /** How long ago was updatedAt? Returns a string like "3 hours ago" */
-function timeAgo(iso) {
+export function timeAgo(iso) {
   if (!iso) return null;
   const diff = Date.now() - new Date(iso).getTime();
   const mins  = Math.floor(diff / 60000);
@@ -16,7 +16,7 @@ function timeAgo(iso) {
 }
 
 /** All weeks in a rolling 365-day window, padded to full Sun–Sat weeks */
-function buildWeeks(days) {
+export function buildWeeks(days) {
   if (!days || days.length === 0) return [];
 
   const map = new Map(days.map(d => [d.date, d]));
@@ -72,7 +72,7 @@ function buildWeeks(days) {
 }
 
 /** Month label positions: { label: 'Aug', weekIndex: n }[] */
-function buildMonthLabels(weeks) {
+export function buildMonthLabels(weeks) {
   const labels = [];
   let lastYearMonth = null; // tracks 'YYYY-MM' to detect new month
   let isFirst = true;

@@ -14,6 +14,7 @@ import './commands/education.jsx';
 import './commands/contact.jsx';
 import './commands/resume.jsx';
 import './commands/whoami.jsx';
+import './commands/heatmap.jsx';
 import './commands/filesystem.jsx';
 import './commands/utils.jsx';
 import './commands/easter.jsx';
@@ -75,6 +76,7 @@ export function useTerminal({ switchMode }) {
       const ASYNC_COMMANDS = new Set([
         'about', 'skills', 'projects', 'project', 'experience',
         'education', 'contact', 'resume', 'whoami', 'neofetch',
+        'github', 'leetcode', 'heatmap',
       ]);
 
       let loadingId = null;
